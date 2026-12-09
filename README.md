@@ -1,0 +1,57 @@
+# Kayou Exchange — public website
+
+A standalone, responsive static download and contact page. No backend, dependencies, build step, database, credentials or connection to the mobile app's servers. The KX logo is a temporary brand mark. Contact opens the visitor's email client at support@kayouexchange.com.
+
+## Local preview (Windows PowerShell)
+
+From the extracted project root:
+
+```powershell
+python -m http.server 8000 --directory public
+```
+
+Open http://localhost:8000. Press Ctrl+C to stop the server.
+
+## GitHub
+
+Create an empty repository named `kayouexchange-web` at https://github.com/new (private is fine; do not initialize it with a README). From the extracted project root:
+
+```powershell
+git init
+git add .
+git commit -m "Initial Kayou Exchange website"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/kayouexchange-web.git
+git push -u origin main
+```
+
+Replace YOUR_USERNAME with your GitHub username. Alternatively, use GitHub's upload files UI and upload the contents of this folder, preserving the public directory.
+
+## Vercel deployment
+
+Vercel Hobby is for personal/non-commercial use; use a suitable paid plan for a commercial marketplace website. See https://vercel.com/docs/plans/hobby.
+
+1. Visit https://vercel.com/new, connect GitHub and import the repository.
+2. Framework Preset: Other. Root Directory: repository root. Build and Install Commands: none (empty overrides). Output Directory: public. `vercel.json` sets these defaults.
+3. Deploy and verify the generated vercel.app URL.
+4. Open the project's Domains settings and add kayouexchange.com and www.kayouexchange.com. Select your preferred primary domain and redirect the other to it.
+5. In GoDaddy DNS Management, set the @ A record and www CNAME to the exact values shown in Vercel. Replace conflicting website parking records only. If Vercel asks for a verification TXT record, add it without deleting existing TXT records.
+6. Keep the GoDaddy nameservers and all existing mail records (MX, SPF, DKIM, DMARC, autodiscover, etc.) intact. If using another DNS host, edit records there instead. Verify HTTPS and test inbound/outbound support email after the DNS change.
+
+## Free alternative: Cloudflare Pages
+
+This same repository can be deployed with no changes. In Cloudflare Workers & Pages, select Pages and import an existing Git repository. Choose `main`, no framework, no build command, output directory `public`. Static asset requests are free and unlimited under current Pages pricing. Custom apex domains require Cloudflare nameservers; before switching, copy and verify ALL existing DNS records, including mail records. Alternatively, use a www subdomain via CNAME while keeping GoDaddy DNS and separately configure an apex redirect. Do not transfer your domain registration or cancel your email service.
+
+Docs: https://developers.cloudflare.com/pages/get-started/git-integration/ and https://developers.cloudflare.com/pages/configuration/custom-domains/
+
+## App launch and updates
+
+Edit `public/config.js` with the actual Apple App Store and Google Play HTTPS listing URLs. Each link becomes active independently; an empty link stays in Coming Soon mode. Add the final published HTTPS privacy and terms URLs when ready. No policy text is supplied here because the app's actual practices must be reflected accurately.
+
+```powershell
+git add .
+git commit -m "Update app download links"
+git push
+```
+
+The connected hosting provider will deploy the new main branch commit. Do not store private API keys or credentials anywhere in the public website repository.
