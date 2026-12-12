@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kayouexchange.com/sitemap.xml

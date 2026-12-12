@@ -55,3 +55,14 @@ git push
 ```
 
 The connected hosting provider will deploy the new main branch commit. Do not store private API keys or credentials anywhere in the public website repository.
+
+## WEB-01 public catalog
+Static Vercel deployment remains unchanged. To refresh from your current database, run from this repository in PowerShell:
+
+```powershell
+python tools/export_catalog.py "C:\Users\Fluffy\Desktop\Kayou v2\backend\exchange-v02.db"
+ git add .
+ git commit -m "WEB-01 public catalog and SEO"
+ git push origin main
+```
+The exporter reads only seven explicitly allowed catalog fields, never user records, image URLs or prices. Initial catalog is from an older supplied database snapshot; refresh before deployment. Review catalog accuracy and publication rights. No images or price estimates are published until rights and reliable data are established. Spanish landing and guide are included; catalog data remains in original language. No waitlist storage or backend connection. After deployment submit https://kayouexchange.com/sitemap.xml in Google Search Console. Store URLs remain configured in public/config.js.
