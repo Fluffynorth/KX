@@ -66,3 +66,6 @@ python tools/export_catalog.py "C:\Users\Fluffy\Desktop\Kayou v2\backend\exchang
  git push origin main
 ```
 The exporter reads only seven explicitly allowed catalog fields, never user records, image URLs or prices. Initial catalog is from an older supplied database snapshot; refresh before deployment. Review catalog accuracy and publication rights. No images or price estimates are published until rights and reliable data are established. Spanish landing and guide are included; catalog data remains in original language. No waitlist storage or backend connection. After deployment submit https://kayouexchange.com/sitemap.xml in Google Search Console. Store URLs remain configured in public/config.js.
+
+## WEB-02 visual catalog
+Run `python tools/export_catalog.py "C:\Users\Fluffy\Desktop\Kayou v2\backend\exchange-v02.db"` before deploying. The exporter automatically copies referenced public artwork from the database's sibling `catalog_art` directory; override with `--art-dir` if necessary. HTTPS image references remain external. Publish only images you have permission to display; external hosts may reject requests. Missing artwork displays a neutral fallback. Check repository size and Vercel limits before pushing copied artwork. No user records are exported.
