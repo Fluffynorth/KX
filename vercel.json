@@ -6,6 +6,10 @@
   "outputDirectory": "public",
   "rewrites": [
     {
+      "source": "/checkout/orders",
+      "destination": "/kx-return.html"
+    },
+    {
       "source": "/store/:path*",
       "destination": "/index.html"
     },
