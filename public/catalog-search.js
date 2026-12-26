@@ -32,8 +32,9 @@
       s.onchange = () => { limit = 48; search(); };
     }
     const sortLabel = document.createElement('label');
-    sortLabel.className = 'catalog-sort';
-    sortLabel.textContent = 'Sort by';
+    sortLabel.className = 'catalog-sort-button';
+    sortLabel.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19V5M5 8l3-3 3 3M16 5v14m-3-3 3 3 3-3"/></svg><span class="catalog-sort-sr">Sort cards</span>';
+    sortLabel.title = 'Sort cards';
     const sort = document.createElement('select');
     sort.add(new Option('Default order', ''));
     sort.add(new Option('Alphabetical: A–Z', 'name-asc'));
@@ -42,9 +43,18 @@
     sort.add(new Option('Value: lowest to highest', 'value-asc'));
     const requested = params.get('sort');
     sort.value = ['value-desc','value-asc','name-asc','name-desc'].includes(requested) ? requested : '';
+    sort.setAttribute('aria-label','Sort cards');
     sortLabel.append(sort);
-    filters.append(sortLabel);
-    sort.onchange = () => { limit = 48; search(); };
+    const toolbar = document.createElement('div');
+    toolbar.className = 'catalog-results-toolbar';
+    status.before(toolbar);
+    toolbar.append(status,sortLabel);
+    const updateSortIcon = () => {
+      sortLabel.dataset.active = sort.value ? 'true' : 'false';
+      sortLabel.title = sort.options[sort.selectedIndex]?.text || 'Sort cards';
+    };
+    sort.onchange = () => { updateSortIcon(); limit = 48; search(); };
+    updateSortIcon();
     const more = document.createElement('button');
     more.className = 'email-button';
     more.textContent = 'Show more cards';
