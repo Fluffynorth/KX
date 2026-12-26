@@ -36,10 +36,12 @@
     sortLabel.textContent = 'Sort by';
     const sort = document.createElement('select');
     sort.add(new Option('Default order', ''));
+    sort.add(new Option('Alphabetical: A–Z', 'name-asc'));
+    sort.add(new Option('Alphabetical: Z–A', 'name-desc'));
     sort.add(new Option('Value: highest to lowest', 'value-desc'));
     sort.add(new Option('Value: lowest to highest', 'value-asc'));
     const requested = params.get('sort');
-    sort.value = ['value-desc','value-asc'].includes(requested) ? requested : '';
+    sort.value = ['value-desc','value-asc','name-asc','name-desc'].includes(requested) ? requested : '';
     sortLabel.append(sort);
     filters.append(sortLabel);
     sort.onchange = () => { limit = 48; search(); };
@@ -66,7 +68,11 @@
         Object.entries(controls).every(([k,s]) => !s.value || x[k] === s.value) &&
         (!term || [x.name,x.number,x.collection,x.rarity,x.series].some(v => String(v || '').toLowerCase().includes(term)))
       ).sort((a,b) => {
-        if (sort.value) {
+        if (sort.value === 'name-asc' || sort.value === 'name-desc') {
+          const delta = a.name.localeCompare(b.name, undefined, {sensitivity:'base'});
+          if (delta) return sort.value === 'name-asc' ? delta : -delta;
+        }
+        if (sort.value === 'value-asc' || sort.value === 'value-desc') {
           // Unknown prices follow real prices in either direction.
           const known = Number(priced(b)) - Number(priced(a));
           if (known) return known;

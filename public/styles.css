@@ -27,3 +27,5 @@
 .cardlinks.visualgrid > li > a > .catalog-tile-value{grid-column:2;grid-row:3;justify-self:end;text-align:right;white-space:nowrap;align-self:start}
 
 .filters .catalog-sort{grid-column:1/-1}
+
+.collection-sortbar{margin:18px 0 8px;max-width:420px}
