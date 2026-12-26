@@ -18,3 +18,5 @@
 .kx-contact-dialog button,.kx-contact-dialog a{cursor:pointer}
 .kx-contact-dialog button:first-of-type{background:#e7bd79;color:#171717;font-weight:700}
 .kx-contact-dialog :focus-visible{outline:2px solid #e7bd79;outline-offset:3px}
+
+.catalog-market-value strong,.cardlinks .catalog-tile-value{color:var(--gold);font-weight:700}.catalog-market-value small{color:var(--muted);font-size:.85em;line-height:1.5}.catalog-market-value{line-height:1.6}

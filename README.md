@@ -69,3 +69,7 @@ The exporter reads only seven explicitly allowed catalog fields, never user reco
 
 ## WEB-02 visual catalog
 Run `python tools/export_catalog.py "C:\Users\Fluffy\Desktop\Kayou v2\backend\exchange-v02.db"` before deploying. The exporter automatically copies referenced public artwork from the database's sibling `catalog_art` directory; override with `--art-dir` if necessary. HTTPS image references remain external. Publish only images you have permission to display; external hosts may reject requests. Missing artwork displays a neutral fallback. Check repository size and Vercel limits before pushing copied artwork. No user records are exported.
+
+## Public market values
+
+After regenerating the static catalog, run tools/publish_valuations.py from this checkout with the same installed Python as Kayou v2. Preview without flags, then use --apply after the import is verified. It reads the production catalog only, matches the complete card identity, uses the app's Near Mint raw valuation, and exports only the aggregate amount, source category, date and kind. It does not publish test sales, raw sold listings, account records, or private identifiers. Commit reviewed changes to card pages and catalog.json for deployment.
