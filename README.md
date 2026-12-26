@@ -73,3 +73,7 @@ Run `python tools/export_catalog.py "C:\Users\Fluffy\Desktop\Kayou v2\backend\ex
 ## Public market values
 
 After regenerating the static catalog, run tools/publish_valuations.py from this checkout with the same installed Python as Kayou v2. Preview without flags, then use --apply after the import is verified. It reads the production catalog only, matches the complete card identity, uses the app's Near Mint raw valuation, and exports only the aggregate amount, source category, date and kind. It does not publish test sales, raw sold listings, account records, or private identifiers. Commit reviewed changes to card pages and catalog.json for deployment.
+
+
+### Temporary catalog visibility
+Only English-edition cards are published. The full production catalog is retained. The shared policy in `tools/catalog_visibility.py` controls future exports and valuation publication. When authorized to restore Chinese editions, add Chinese to the policy, then run the catalog exporter with its usual full database and authorized art source plus `--canonical-index` pointing to the saved pre-filter catalog.json (or the full index from commit 525cecbb0), then refresh valuations. Verify the canonical URLs, card counts, and deployed images before publishing. Website interface language translations are unchanged.

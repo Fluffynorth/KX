@@ -4,6 +4,8 @@ Run without --apply to validate and report counts. Existing card URLs and artwor
 """
 import argparse, collections, datetime, html, json, os, pathlib, re, sqlite3, sys, time
 
+from catalog_visibility import card_is_public
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 HOME = pathlib.Path.home()
@@ -88,6 +90,8 @@ def main():
         by_key = {}
         for r in conn.execute("SELECT id,"+",".join(CARD_FIELDS)+" FROM cards"):
             key = identity(r[k] for k in CARD_FIELDS)
+            if not card_is_public(key[5]):
+                continue
             if key in by_key:
                 raise ValueError("Duplicate production catalog identity")
             by_key[key] = r["id"]
@@ -131,7 +135,7 @@ def main():
             if updated != original:
                 plan.append((page,updated))
         if seen != set(by_key):
-            raise ValueError("Public catalog does not exactly match production")
+            raise ValueError("Public catalog does not exactly match visible production records")
     plan.extend(collection_plan(index))
     print(json.dumps({"mode":"apply" if args.apply else "preview", "catalog":len(index), "counts":dict(counts),"priced_by_franchise":dict(franchise_counts),"changed_pages":len(plan)},sort_keys=True))
     if args.apply:

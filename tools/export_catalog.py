@@ -1,6 +1,7 @@
 """Read-only public catalog export; never exports accounts or prices; exports public image references."""
 import urllib.parse
 import argparse, sqlite3, json, pathlib, re, html, collections, hashlib, shutil
+from catalog_visibility import card_is_public
 P=pathlib.Path(__file__).resolve().parents[1]/'public'; BASE='https://kayouexchange.com'
 def esc(s): return html.escape(str(s),quote=True)
 def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-') or 'card'
@@ -10,11 +11,11 @@ def page(path,title,desc,body,lang='en'):
  url=BASE+path; f=P/path.strip('/')/'index.html'; f.parent.mkdir(parents=True,exist_ok=True)
  f.write_text(f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Kayou Exchange</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><link rel="stylesheet" href="/styles.css"><script src="/visual.js" defer></script></head><body><header class="webnav"><a class="brand" href="/" aria-label="Kayou Exchange home"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x=".5" y=".5" width="47" height="47" rx="11" fill="#171415" stroke="#aa8550"/><path d="M11 11v26m0-13L24 11M11 24l13 13M25 11l13 26m0-26L25 37" fill="none" stroke="#e7bd79" stroke-width="2.7" stroke-linejoin="round"/></svg><span>KAYOU<small>EXCHANGE</small></span></a><nav><a href="/cards/">Card database</a> <a href="/guides/">Guides</a> <a href="/es/">Español</a> <a class="header-contact" href="mailto:support@kayouexchange.com">Contact Us</a></nav></header><main class="webcontent">{body}</main><footer><a href="/">Kayou Exchange · App coming soon</a><a href="mailto:support@kayouexchange.com">Support</a></footer></body></html>''',encoding='utf-8'); urls.append(url)
 urls=[BASE+'/']
-a=argparse.ArgumentParser(); a.add_argument('database'); a.add_argument('--art-dir',type=pathlib.Path,help='Existing authorized catalog-art directory'); args=a.parse_args(); db=pathlib.Path(args.database).resolve(); c=sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)
+a=argparse.ArgumentParser(); a.add_argument('database'); a.add_argument('--art-dir',type=pathlib.Path,help='Existing authorized catalog-art directory'); a.add_argument('--canonical-index',type=pathlib.Path,help='Prior full catalog index when restoring hidden card URLs'); args=a.parse_args(); db=pathlib.Path(args.database).resolve(); c=sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)
 rows=c.execute('select franchise, number, character, rarity, series, language, variant, image from cards').fetchall(); c.close()
 # Keep previously published canonical card URLs when refreshing catalog metadata.
 prior_paths={}
-existing_index=P/'catalog.json'
+existing_index=args.canonical_index or P/'catalog.json'
 if existing_index.is_file():
  for item in json.loads(existing_index.read_text(encoding='utf-8')):
   k=tuple(str(item.get(x) or '').strip() for x in ('collection','number','name','rarity','series','language','variant'))
@@ -26,6 +27,7 @@ if existing_index.is_file():
 groups=collections.defaultdict(list); seen=set(); seen_paths=set(); index=[]
 for row in rows:
  r=[str(x or '').strip() for x in row[:7]]; image=str(row[7] or '').strip(); parsed=urllib.parse.urlsplit(image);
+ if not card_is_public(r[5]): continue
  if parsed.scheme=='https' and parsed.hostname and not parsed.username and not parsed.password: pass
  elif re.fullmatch(r'/catalog-art/[a-f0-9]{64}\.(?:webp|png|jpg|jpeg)',image) and (args.art_dir or db.parent/'catalog_art').is_dir() and ((args.art_dir or db.parent/'catalog_art')/pathlib.Path(image).name).is_file():
   dest=P/image.lstrip('/'); dest.parent.mkdir(exist_ok=True); shutil.copyfile((args.art_dir or db.parent/'catalog_art')/dest.name,dest)
@@ -36,6 +38,11 @@ for row in rows:
  if path in seen_paths:raise ValueError('Duplicate canonical card URL')
  seen_paths.add(path); groups[franchise].append((r,path,image)); index.append({'name':character,'number':number,'collection':franchise,'rarity':rarity,'series':series,'language':language,'variant':variant,'url':path,'image':image})
 if not index: raise SystemExit('No valid catalog records; existing site unchanged')
+# Rebuild only the deployment artwork set; source artwork remains in the authorized source directory.
+used_art={pathlib.Path(item['image']).name for item in index if item['image'].startswith('/catalog-art/')}
+for deployed in (P/'catalog-art').glob('*'):
+ if deployed.is_file() and re.fullmatch(r'[a-f0-9]{64}\.(?:webp|png|jpg|jpeg)',deployed.name) and deployed.name not in used_art:
+  deployed.unlink()
 if (P/'cards').exists(): shutil.rmtree(P/'cards')
 for franchise,items in sorted(groups.items()):
  path=f'/cards/{slug(franchise)}/'; links=[]
