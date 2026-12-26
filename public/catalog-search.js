@@ -1,1 +1,119 @@
-(async()=>{const q=document.querySelector('#query'),out=document.querySelector('#results'),status=document.querySelector('#result-status'),filters=document.querySelector('#filters');try{const data=await fetch('/catalog.json').then(r=>{if(!r.ok)throw Error();return r.json()});const params=new URLSearchParams(location.search);q.value=params.get('q')||'';let limit=48;const controls={};for(const [key,label] of [['collection','Collection'],['rarity','Rarity'],['series','Series'],['language','Language']]){const l=document.createElement('label'),s=document.createElement('select');l.textContent=label;s.add(new Option('All '+label.toLowerCase()+'s',''));for(const v of [...new Set(data.map(x=>x[key]).filter(Boolean))].sort())s.add(new Option(v,v));s.value=params.get(key)||'';l.append(s);filters.append(l);controls[key]=s;s.onchange=()=>{limit=48;search()}}const more=document.createElement('button');more.className='email-button';more.textContent='Show more cards';out.after(more);function search(){const term=q.value.trim().toLowerCase(),active=term||Object.values(controls).some(s=>s.value);out.replaceChildren();more.hidden=true;document.querySelector('#browse').hidden=!!active;if(!active){status.textContent='Choose a collection or search by character, card number or rarity.';return}const matches=data.filter(x=>Object.entries(controls).every(([k,s])=>!s.value||x[k]===s.value)&&(!term||[x.name,x.number,x.collection,x.rarity,x.series].some(v=>String(v||'').toLowerCase().includes(term)))).sort((a,b)=>Number(b.number.toLowerCase()===term)-Number(a.number.toLowerCase()===term)||Number(b.name.toLowerCase().includes(term))-Number(a.name.toLowerCase().includes(term)));status.textContent=`${matches.length.toLocaleString()} matches · showing ${Math.min(limit,matches.length)}`;more.hidden=matches.length<=limit;for(const x of matches.slice(0,limit)){const li=document.createElement('li'),a=document.createElement('a'),art=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('small');a.href=x.url;art.className='cardart';if(x.image){const i=document.createElement('img');i.loading='lazy';i.referrerPolicy='no-referrer';i.alt=`${x.name} ${x.number} ${x.collection}`;i.src=x.image;art.append(i)}else art.textContent='Image unavailable';name.textContent=x.name||x.number;meta.textContent=`${x.number} · ${x.rarity} · ${x.collection}`;a.append(art,name,meta);if(Number.isSafeInteger(x.market_value_cents)&&x.market_value_cents>0){const value=document.createElement("small");value.className="catalog-tile-value";value.textContent=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(x.market_value_cents/100);a.append(value)}li.append(a);out.append(li)}}q.addEventListener('input',()=>{limit=48;search()});more.onclick=()=>{limit+=48;search()};search()}catch{status.textContent='Search unavailable. Browse collections below.'}})();
+(async () => {
+  const q = document.querySelector('#query');
+  const out = document.querySelector('#results');
+  const status = document.querySelector('#result-status');
+  const filters = document.querySelector('#filters');
+  try {
+    const data = await fetch('/catalog.json').then(r => {
+      if (!r.ok) throw Error();
+      return r.json();
+    });
+    const params = new URLSearchParams(location.search);
+    q.value = params.get('q') || '';
+    let limit = 48;
+    const controls = {};
+    for (const [key, label, allLabel] of [
+      ['collection', 'Collection', 'All collections'],
+      ['rarity', 'Rarity', 'All rarities'],
+      ['series', 'Series', 'All series'],
+      ['language', 'Language', 'All languages']
+    ]) {
+      const l = document.createElement('label');
+      const s = document.createElement('select');
+      l.textContent = label;
+      s.add(new Option(allLabel, ''));
+      for (const v of [...new Set(data.map(x => x[key]).filter(Boolean))].sort()) {
+        s.add(new Option(v, v));
+      }
+      s.value = params.get(key) || '';
+      l.append(s);
+      filters.append(l);
+      controls[key] = s;
+      s.onchange = () => { limit = 48; search(); };
+    }
+    const sortLabel = document.createElement('label');
+    sortLabel.className = 'catalog-sort';
+    sortLabel.textContent = 'Sort by';
+    const sort = document.createElement('select');
+    sort.add(new Option('Default order', ''));
+    sort.add(new Option('Value: highest to lowest', 'value-desc'));
+    sort.add(new Option('Value: lowest to highest', 'value-asc'));
+    const requested = params.get('sort');
+    sort.value = ['value-desc','value-asc'].includes(requested) ? requested : '';
+    sortLabel.append(sort);
+    filters.append(sortLabel);
+    sort.onchange = () => { limit = 48; search(); };
+    const more = document.createElement('button');
+    more.className = 'email-button';
+    more.textContent = 'Show more cards';
+    out.after(more);
+    const priced = x => Number.isSafeInteger(x.market_value_cents) && x.market_value_cents > 0;
+    const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'});
+    function search() {
+      const term = q.value.trim().toLowerCase();
+      const active = term || sort.value || Object.values(controls).some(s => s.value);
+      out.replaceChildren();
+      more.hidden = true;
+      document.querySelector('#browse').hidden = !!active;
+      if (!active) {
+        status.textContent = 'Choose a collection or search by character, card number or rarity.';
+        return;
+      }
+      const relevance = (a,b) =>
+        Number(b.number.toLowerCase() === term) - Number(a.number.toLowerCase() === term) ||
+        Number(b.name.toLowerCase().includes(term)) - Number(a.name.toLowerCase().includes(term));
+      const matches = data.filter(x =>
+        Object.entries(controls).every(([k,s]) => !s.value || x[k] === s.value) &&
+        (!term || [x.name,x.number,x.collection,x.rarity,x.series].some(v => String(v || '').toLowerCase().includes(term)))
+      ).sort((a,b) => {
+        if (sort.value) {
+          // Unknown prices follow real prices in either direction.
+          const known = Number(priced(b)) - Number(priced(a));
+          if (known) return known;
+          if (priced(a) && priced(b)) {
+            const delta = sort.value === 'value-asc' ?
+              a.market_value_cents - b.market_value_cents :
+              b.market_value_cents - a.market_value_cents;
+            if (delta) return delta;
+          }
+        }
+        return relevance(a,b);
+      });
+      status.textContent = matches.length.toLocaleString() + ' matches · showing ' + Math.min(limit,matches.length);
+      more.hidden = matches.length <= limit;
+      for (const x of matches.slice(0,limit)) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        const art = document.createElement('div');
+        const name = document.createElement('strong');
+        const meta = document.createElement('small');
+        a.href = x.url;
+        art.className = 'cardart';
+        if (x.image) {
+          const i = document.createElement('img');
+          i.loading = 'lazy';
+          i.referrerPolicy = 'no-referrer';
+          i.alt = x.name + ' ' + x.number + ' ' + x.collection;
+          i.src = x.image;
+          art.append(i);
+        } else art.textContent = 'Image unavailable';
+        name.textContent = x.name || x.number;
+        meta.textContent = x.number + ' · ' + x.rarity + ' · ' + x.collection;
+        a.append(art,name,meta);
+        if (priced(x)) {
+          const value = document.createElement('small');
+          value.className = 'catalog-tile-value';
+          value.textContent = usd.format(x.market_value_cents/100);
+          a.append(value);
+        }
+        li.append(a);
+        out.append(li);
+      }
+    }
+    q.addEventListener('input',() => { limit=48;search(); });
+    more.onclick = () => { limit+=48;search(); };
+    search();
+  } catch {
+    status.textContent = 'Search unavailable. Browse collections below.';
+  }
+})();
