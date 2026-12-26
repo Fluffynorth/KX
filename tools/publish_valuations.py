@@ -91,11 +91,10 @@ def main():
                     raise ValueError("Invalid or non-public valuation")
                 label = source_label(v)
                 kind = v["value_kind"]
-                title = "Estimated market value"
                 entry.update(market_value_cents=amount, market_value_kind=kind, market_value_source=label, market_value_as_of=as_of)
                 price = f"${amount/100:,.2f}"
-                markup = (f'<p class="catalog-market-value">{title}: <strong>{price} USD</strong>'
-                          f'<br><small>Near Mint · Raw · {html.escape(label)} · As of {as_of}</small></p>')
+                details = f"USD · Near Mint · Raw · {label} · As of {as_of}"
+                markup = f'<p class="catalog-market-value">Market value: <strong title="{html.escape(details,quote=True)}">{price}</strong></p>'
                 counts[kind] += 1
                 franchise_counts[key[0]] += 1
             updated = MARKER.sub(lambda m: markup, original)
