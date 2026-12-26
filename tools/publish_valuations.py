@@ -34,6 +34,36 @@ def source_label(v):
         return "CapsuleCorp reference (not verified sales)"
     return "Reference estimate (not verified sales)"
 
+
+def collection_plan(index):
+    """Add just the displayed price to every priced static checklist tile."""
+    lookup = {entry["url"]:entry for entry in index}
+    collections_by_path = {url.rsplit("/",2)[0]+"/" for url in lookup}
+    visited = set()
+    plan = []
+    tile = re.compile(r'(<li><a href="(/cards/[a-z0-9-]+/[a-z0-9-]+-[a-f0-9]{12}/)">)(.*?)(</a></li>)', re.S)
+    old_price = re.compile(r'<small class="catalog-tile-value">[^<]*</small>')
+    for url in sorted(collections_by_path):
+        file = (PUBLIC/url.strip("/")/"index.html").resolve()
+        if not file.is_relative_to((PUBLIC/"cards").resolve()):
+            raise ValueError("Invalid collection path")
+        original = file.read_text(encoding="utf-8")
+        def render(m):
+            card_url=m.group(2)
+            if card_url not in lookup or card_url in visited:
+                raise ValueError("Unexpected or duplicate collection tile")
+            visited.add(card_url)
+            entry=lookup[card_url]
+            body=old_price.sub("",m.group(3))
+            if "market_value_cents" in entry:
+                body += '<small class="catalog-tile-value">$'+format(entry["market_value_cents"]/100,",.2f")+'</small>'
+            return m.group(1)+body+m.group(4)
+        updated=tile.sub(render,original)
+        if updated!=original:plan.append((file,updated))
+    if visited!=set(lookup):
+        raise ValueError("Collection tiles do not match the catalog")
+    return plan
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--apply", action="store_true")
@@ -102,6 +132,7 @@ def main():
                 plan.append((page,updated))
         if seen != set(by_key):
             raise ValueError("Public catalog does not exactly match production")
+    plan.extend(collection_plan(index))
     print(json.dumps({"mode":"apply" if args.apply else "preview", "catalog":len(index), "counts":dict(counts),"priced_by_franchise":dict(franchise_counts),"changed_pages":len(plan)},sort_keys=True))
     if args.apply:
         for page,updated in plan:
