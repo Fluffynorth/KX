@@ -114,7 +114,7 @@
           art.append(i);
         } else art.textContent = 'Image unavailable';
         name.textContent = x.name || x.number;
-        meta.textContent = x.number + ' · ' + x.rarity + ' · ' + x.collection;
+        meta.textContent = x.number + ' · ' + x.rarity + (controls.collection.value ? '' : ' · ' + x.collection);
         a.append(art,name,meta);
         if (priced(x)) {
           const value = document.createElement('small');
