@@ -20,3 +20,8 @@
 .kx-contact-dialog :focus-visible{outline:2px solid #e7bd79;outline-offset:3px}
 
 .catalog-market-value strong,.cardlinks .catalog-tile-value{color:var(--gold);font-weight:700}.catalog-market-value small{color:var(--muted);font-size:.85em;line-height:1.5}.catalog-market-value{line-height:1.6}
+/* Keep the card identity and price on one compact row. Long card codes may wrap without crowding the amount. */
+.cardlinks.visualgrid > li > a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:8px;row-gap:6px;align-content:start;align-items:start}
+.cardlinks.visualgrid > li > a > .cardart,.cardlinks.visualgrid > li > a > strong{grid-column:1/-1}
+.cardlinks.visualgrid > li > a > small:not(.catalog-tile-value){grid-column:1;grid-row:3;min-width:0;overflow-wrap:anywhere}
+.cardlinks.visualgrid > li > a > .catalog-tile-value{grid-column:2;grid-row:3;justify-self:end;text-align:right;white-space:nowrap;align-self:start}
