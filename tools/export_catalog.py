@@ -12,7 +12,18 @@ def page(path,title,desc,body,lang='en'):
 urls=[BASE+'/']
 a=argparse.ArgumentParser(); a.add_argument('database'); a.add_argument('--art-dir',type=pathlib.Path,help='Existing authorized catalog-art directory'); args=a.parse_args(); db=pathlib.Path(args.database).resolve(); c=sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)
 rows=c.execute('select franchise, number, character, rarity, series, language, variant, image from cards').fetchall(); c.close()
-groups=collections.defaultdict(list); seen=set(); index=[]
+# Keep previously published canonical card URLs when refreshing catalog metadata.
+prior_paths={}
+existing_index=P/'catalog.json'
+if existing_index.is_file():
+ for item in json.loads(existing_index.read_text(encoding='utf-8')):
+  k=tuple(str(item.get(x) or '').strip() for x in ('collection','number','name','rarity','series','language','variant'))
+  u=item.get('url','')
+  if not re.fullmatch(r'/cards/[a-z0-9-]+/[a-z0-9-]+-[a-f0-9]{12}/',u) or not u.startswith(f'/cards/{slug(k[0])}/{slug(k[1])}-'):
+   raise ValueError('Invalid existing canonical URL')
+  if k in prior_paths and prior_paths[k]!=u:raise ValueError('Duplicate canonical identity')
+  prior_paths[k]=u
+groups=collections.defaultdict(list); seen=set(); seen_paths=set(); index=[]
 for row in rows:
  r=[str(x or '').strip() for x in row[:7]]; image=str(row[7] or '').strip(); parsed=urllib.parse.urlsplit(image);
  if parsed.scheme=='https' and parsed.hostname and not parsed.username and not parsed.password: pass
@@ -21,7 +32,9 @@ for row in rows:
  else: image=''
  franchise,number,character,rarity,series,language,variant=r
  if not franchise or not number or tuple(r) in seen: continue
- seen.add(tuple(r)); key=hashlib.sha256(json.dumps(r).encode()).hexdigest()[:12]; path=f'/cards/{slug(franchise)}/{slug(number)}-{key}/'; groups[franchise].append((r,path,image)); index.append({'name':character,'number':number,'collection':franchise,'rarity':rarity,'series':series,'language':language,'variant':variant,'url':path,'image':image})
+ seen.add(tuple(r)); key=hashlib.sha256(json.dumps(r).encode()).hexdigest()[:12]; path=prior_paths.get(tuple(r),f'/cards/{slug(franchise)}/{slug(number)}-{key}/');
+ if path in seen_paths:raise ValueError('Duplicate canonical card URL')
+ seen_paths.add(path); groups[franchise].append((r,path,image)); index.append({'name':character,'number':number,'collection':franchise,'rarity':rarity,'series':series,'language':language,'variant':variant,'url':path,'image':image})
 if not index: raise SystemExit('No valid catalog records; existing site unchanged')
 if (P/'cards').exists(): shutil.rmtree(P/'cards')
 for franchise,items in sorted(groups.items()):
