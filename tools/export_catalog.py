@@ -21,7 +21,8 @@ if existing_index.is_file():
  for item in json.loads(existing_index.read_text(encoding='utf-8')):
   k=tuple(str(item.get(x) or '').strip() for x in ('collection','number','name','rarity','series','language','variant'))
   u=item.get('url','')
-  if not re.fullmatch(r'/cards/[a-z0-9-]+/[a-z0-9-]+-[a-f0-9]{12}/',u) or not u.startswith(f'/cards/{slug(k[0])}/{slug(k[1])}-'):
+  legacy_sea_url=(k[:3]==('Naruto','NREA02-◇UR-004L3','Itachi Uchiha (SEA exclusive)') and u=='/cards/naruto/nrea02-ur-004sea-d5ef41aa9356/')
+  if not re.fullmatch(r'/cards/[a-z0-9-]+/[a-z0-9-]+-[a-f0-9]{12}/',u) or (not u.startswith(f'/cards/{slug(k[0])}/{slug(k[1])}-') and not legacy_sea_url):
    raise ValueError('Invalid existing canonical URL')
   if k in prior_paths and prior_paths[k]!=u:raise ValueError('Duplicate canonical identity')
   prior_paths[k]=u
