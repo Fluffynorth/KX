@@ -57,15 +57,19 @@
     updateSortIcon();
     const more = document.createElement('button');
     more.className = 'email-button';
+    more.type = 'button';
+    more.style.overflowAnchor = 'none';
     more.textContent = 'Show more cards';
     out.after(more);
     const priced = x => Number.isSafeInteger(x.market_value_cents) && x.market_value_cents > 0;
     const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'});
-    function search() {
+    function search(appendOnly = false) {
       const term = q.value.trim().toLowerCase();
       const active = term || sort.value || Object.values(controls).some(s => s.value);
-      out.replaceChildren();
-      more.hidden = true;
+      if (!appendOnly) {
+        out.replaceChildren();
+        more.hidden = true;
+      }
       document.querySelector('#browse').hidden = !!active;
       if (!active) {
         status.textContent = 'Choose a collection or search by character, card number or rarity.';
@@ -97,7 +101,9 @@
       });
       status.textContent = matches.length.toLocaleString() + ' matches · showing ' + Math.min(limit,matches.length);
       more.hidden = matches.length <= limit;
-      for (const x of matches.slice(0,limit)) {
+      // Keep the existing DOM and loaded images when expanding the result grid.
+      const start = appendOnly ? out.children.length : 0;
+      for (const x of matches.slice(start,limit)) {
         const li = document.createElement('li');
         const a = document.createElement('a');
         const art = document.createElement('div');
@@ -127,7 +133,15 @@
       }
     }
     q.addEventListener('input',() => { limit=48;search(); });
-    more.onclick = () => { limit+=48;search(); };
+    more.onclick = event => {
+      const {scrollX, scrollY} = window;
+      const firstNew = out.children.length;
+      limit += 48;
+      search(true);
+      // Keyboard users can continue through the added cards without jumping.
+      if (event.detail === 0) out.children[firstNew]?.querySelector('a')?.focus({preventScroll:true});
+      window.scrollTo({left:scrollX,top:scrollY,behavior:'instant'});
+    };
     search();
   } catch {
     status.textContent = 'Search unavailable. Browse collections below.';
