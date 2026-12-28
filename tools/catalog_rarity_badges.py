@@ -37,7 +37,7 @@ def title_html(name_html, collection, rarity):
 def badge_width(label):
     return max(26, 14+len(label)*7)
 def badge_path(tone, label):
-    return '/rarity-badges/'+tone+'-'+label.encode('utf-8').hex()+'.png'
+    return '/rarity-badges/'+tone+'-'+label.encode('utf-8').hex()+('-v2.png' if tone=='gold' else '.png')
 def badge_svg(tone,label):
     w=badge_width(label)
     if tone=='gold':
@@ -60,8 +60,8 @@ def badge_png(tone,label,path):
     import os
     scale=4; w=badge_width(label)*scale; h=21*scale
     if tone=='gold':
-        stops=[(0,'#8a632c'),(.18,'#c59a4d'),(.36,'#e7cb88'),(.49,'#d9b161'),(.72,'#9e7231'),(1,'#c29953')]
-        line='#c09a55';ink='#211608'
+        stops=[(0,'#8f6c19'),(.16,'#d1ae42'),(.31,'#f3df96'),(.42,'#e9c64d'),(.64,'#cca32c'),(.79,'#a98424'),(1,'#dec05d')]
+        line='#d3b451';ink='#211608'
     else:
         stops=[(0,'#2c2317'),(.5,'#1b1712'),(1,'#110f0d')]
         line='#8b6a39';ink='#e2c18a'
@@ -84,8 +84,9 @@ def badge_png(tone,label,path):
     fontpath=next((p for p in fonts if p.is_file()),None)
     if fontpath is None:raise RuntimeError('A supported bold system font is required for rarity graphics')
     font=ImageFont.truetype(str(fontpath),round(10.5*scale))
-    box=d.textbbox((0,0),label,font=font)
-    d.text(((w-(box[2]-box[0]))/2-box[0],(h-(box[3]-box[1]))/2-box[1]),label,fill=ink,font=font)
+    weight=1 if tone=='gold' else 0
+    box=d.textbbox((0,0),label,font=font,stroke_width=weight)
+    d.text(((w-(box[2]-box[0]))/2-box[0],(h-(box[3]-box[1]))/2-box[1]),label,fill=ink,font=font,stroke_width=weight,stroke_fill=ink)
     pixels.save(path,format='PNG',optimize=True)
 
 def write_assets(entries, public):
