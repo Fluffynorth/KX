@@ -25,6 +25,8 @@
 .cardlinks.visualgrid > li > a > .cardart,.cardlinks.visualgrid > li > a > strong{grid-column:1/-1}
 .cardlinks.visualgrid > li > a > small:not(.catalog-tile-value){grid-column:1;grid-row:3;min-width:0;overflow-wrap:anywhere}
 .cardlinks.visualgrid > li > a > .catalog-tile-value{grid-column:2;grid-row:3;justify-self:end;text-align:right;white-space:nowrap;align-self:start}
+/* Shared printed number: a discreet extra line only when editions differ. */
+.cardlinks.visualgrid > li > a > small.catalog-set-label{grid-column:1/-1;grid-row:4;min-width:0;font-size:11px;line-height:1.25;color:#aaa5a5;overflow-wrap:anywhere;white-space:normal;margin-top:-2px}
 /* Compact, native sorting control beside the results rather than a full-width filter. */
 .catalog-results-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 8px}
 .catalog-results-toolbar #result-status{flex:1;margin:0;min-width:0}

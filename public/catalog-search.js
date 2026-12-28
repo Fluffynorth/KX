@@ -8,6 +8,31 @@
       if (!r.ok) throw Error();
       return r.json();
     });
+    // Disambiguate shared numbers using the complete catalog, not filtered results.
+    const numberGroups = new Map();
+    for (const x of data) {
+      const key = JSON.stringify([x.collection || '', String(x.number || '').trim().toUpperCase()]);
+      if (!numberGroups.has(key)) numberGroups.set(key, []);
+      numberGroups.get(key).push(x);
+    }
+    const setLabels = new Map();
+    for (const group of numberGroups.values()) {
+      const bySeries = new Map();
+      const identities = new Set();
+      for (const x of group) {
+        const series = String(x.series || ''), variant = String(x.variant || '');
+        identities.add(JSON.stringify([series, variant]));
+        if (!bySeries.has(series)) bySeries.set(series, new Set());
+        bySeries.get(series).add(variant);
+      }
+      if (identities.size < 2) continue;
+      for (const x of group) {
+        const series = String(x.series || ''), variant = String(x.variant || '');
+        const label = (series || 'Set not recorded') + (bySeries.get(series).size > 1 ? ' \u00b7 ' + (variant || 'Variant not recorded') : '');
+        setLabels.set(x.url, label);
+      }
+    }
+
     const params = new URLSearchParams(location.search);
     q.value = params.get('q') || '';
     let limit = 48;
@@ -127,6 +152,12 @@
           value.className = 'catalog-tile-value';
           value.textContent = usd.format(x.market_value_cents/100);
           a.append(value);
+        }
+        if (setLabels.has(x.url)) {
+          const setLabel = document.createElement('small');
+          setLabel.className = 'catalog-set-label';
+          setLabel.textContent = setLabels.get(x.url);
+          a.append(setLabel);
         }
         li.append(a);
         out.append(li);
