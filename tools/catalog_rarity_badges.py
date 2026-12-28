@@ -37,7 +37,7 @@ def title_html(name_html, collection, rarity):
 def badge_width(label):
     return max(26, 14+len(label)*7)
 def badge_path(tone, label):
-    return '/rarity-badges/'+tone+'-'+label.encode('utf-8').hex()+'.svg'
+    return '/rarity-badges/'+tone+'-'+label.encode('utf-8').hex()+'.png'
 def badge_svg(tone,label):
     w=badge_width(label)
     if tone=='gold':
@@ -51,6 +51,43 @@ def badge_svg(tone,label):
             '<pattern id="grain" width="3" height="2" patternUnits="userSpaceOnUse"><path d="M0 .4H3" stroke="#fff" stroke-width=".4"/><path d="M0 1.4H3" stroke="#4b3215" stroke-width=".22"/></pattern></defs>'
             '<rect x=".5" y=".5" width="'+str(w-1)+'" height="20" rx="5" fill="url(#foil)" stroke="'+line+'"/>'
             +texture+'<text x="'+str(w/2)+'" y="14.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="'+ink+'">'+escape(label)+'</text></svg>')
+
+def badge_png(tone,label,path):
+    # Render the finish and text into one high-resolution image. Mobile forced
+    # dark mode must not be able to recolor the text independently of its fill.
+    from PIL import Image, ImageDraw, ImageFont, ImageColor
+    from pathlib import Path
+    import os
+    scale=4; w=badge_width(label)*scale; h=21*scale
+    if tone=='gold':
+        stops=[(0,'#8a632c'),(.18,'#c59a4d'),(.36,'#e7cb88'),(.49,'#d9b161'),(.72,'#9e7231'),(1,'#c29953')]
+        line='#c09a55';ink='#211608'
+    else:
+        stops=[(0,'#2c2317'),(.5,'#1b1712'),(1,'#110f0d')]
+        line='#8b6a39';ink='#e2c18a'
+    stops=[(pos,ImageColor.getrgb(color)) for pos,color in stops]
+    pixels=Image.new('RGBA',(w,h));d=ImageDraw.Draw(pixels)
+    for y in range(h):
+        t=y/(h-1)
+        for (a,c1),(b,c2) in zip(stops,stops[1:]):
+            if a<=t<=b:
+                k=(t-a)/(b-a);delta=(1 if y%4==0 else -1 if y%4==2 else 0) if tone=='gold' else 0
+                color=tuple(max(0,min(255,round(c1[i]+k*(c2[i]-c1[i])+delta))) for i in range(3))
+                d.line((0,y,w-1,y),fill=color+(255,));break
+    mask=Image.new('L',(w,h));md=ImageDraw.Draw(mask)
+    md.rounded_rectangle((0,0,w-1,h-1),radius=5*scale,fill=255)
+    pixels.putalpha(mask)
+    d=ImageDraw.Draw(pixels)
+    d.rounded_rectangle((scale//2,scale//2,w-1-scale//2,h-1-scale//2),radius=5*scale,outline=line,width=scale)
+    fonts=[Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts'/'arialbd.ttf',
+           Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')]
+    fontpath=next((p for p in fonts if p.is_file()),None)
+    if fontpath is None:raise RuntimeError('A supported bold system font is required for rarity graphics')
+    font=ImageFont.truetype(str(fontpath),round(10.5*scale))
+    box=d.textbbox((0,0),label,font=font)
+    d.text(((w-(box[2]-box[0]))/2-box[0],(h-(box[3]-box[1]))/2-box[1]),label,fill=ink,font=font)
+    pixels.save(path,format='PNG',optimize=True)
+
 def write_assets(entries, public):
     directory=public/'rarity-badges'
     directory.mkdir(exist_ok=True)
@@ -59,7 +96,7 @@ def write_assets(entries, public):
         label=rarity_label(x.get('rarity')) or 'Unknown'
         tone=badge_tone(x.get('collection'),x.get('rarity'))
         filename=badge_path(tone,label).rsplit('/',1)[1]
-        used[filename]=badge_svg(tone,label)
-    for filename,svg in used.items():
-        (directory/filename).write_text(svg,encoding='utf-8')
+        used[filename]=(tone,label)
+    for filename,(tone,label) in used.items():
+        badge_png(tone,label,directory/filename)
     return len(used)

@@ -162,7 +162,7 @@
         const badgeArt = document.createElement('img');
         badgeArt.className = 'catalog-rarity-art';
         const labelHex = Array.from(new TextEncoder().encode(label), b => b.toString(16).padStart(2,'0')).join('');
-        badgeArt.src = '/rarity-badges/' + tone + '-' + labelHex + '.svg';
+        badgeArt.src = '/rarity-badges/' + tone + '-' + labelHex + '.png';
         badgeArt.alt = label;
         badgeArt.width = Math.max(26,14+Array.from(label).length*7);
         badgeArt.height = 21;
