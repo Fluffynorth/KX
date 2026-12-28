@@ -33,6 +33,14 @@
       }
     }
 
+    // Keep the visual rarity policy in sync with tools/catalog_rarity_badges.py.
+    const goldRarities = {"Naruto":["SSR","UR","PTR","HR","PU","MR","BP","AR","SP","SE","CR","XR","ASP","QR"],"Demon Slayer":["SP","BP","KR"],"KPop Demon Hunters":["SSR","HR","QR","TR","UR","LR","SP","CR","ZR","BP","SE"],"Monster Jam":["SSR","UR","LR","AR","MR","CR","ZR","BP","SE"],"Tokidoki":["SSR","UR","MR","TR","CR","SP","QR","OR","XR","BP"],"Winx Club":["SSR","HR","TR","UR","UGR","AR","ZR","CR","BP","SE"],"My Little Pony":["SSR","UR","UGR","HR","LSR","SGR","SC","ZR","TR","TGR","MTR","USR","XR","SCR","AR","OR","BP","CR","GR","RR"]};
+    const rarityLabel = rarity => String(rarity || '').replace(/^Diamond\s+/i, '\u25c7 ');
+    const rarityTone = (collection, rarity) => {
+      const code = rarityLabel(rarity).trim().toUpperCase().replace(/^\u25c7+/, '').trim();
+      if (collection === 'My Little Pony' && code.includes('\u203b')) return 'gold';
+      return (goldRarities[collection] || []).includes(code) ? 'gold' : 'obsidian';
+    };
     const params = new URLSearchParams(location.search);
     q.value = params.get('q') || '';
     let limit = 48;
@@ -145,8 +153,14 @@
           art.append(i);
         } else art.textContent = 'Image unavailable';
         name.textContent = x.name || x.number;
-        meta.textContent = x.number + ' · ' + String(x.rarity || '').replace(/^Diamond\s+/i, '\u25c7 ') + (controls.collection.value ? '' : ' · ' + x.collection);
-        a.append(art,name,meta);
+        const title = document.createElement('div');
+        title.className = 'catalog-card-title';
+        const badge = document.createElement('span');
+        badge.className = 'catalog-rarity-badge ' + rarityTone(x.collection, x.rarity);
+        badge.textContent = rarityLabel(x.rarity) || 'Unknown';
+        title.append(name,badge);
+        meta.textContent = x.number + (controls.collection.value ? '' : ' · ' + x.collection);
+        a.append(art,title,meta);
         if (priced(x)) {
           const value = document.createElement('small');
           value.className = 'catalog-tile-value';

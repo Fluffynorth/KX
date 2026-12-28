@@ -25,6 +25,14 @@
 .cardlinks.visualgrid > li > a > .cardart,.cardlinks.visualgrid > li > a > strong{grid-column:1/-1}
 .cardlinks.visualgrid > li > a > small:not(.catalog-tile-value){grid-column:1;grid-row:3;min-width:0;overflow-wrap:anywhere}
 .cardlinks.visualgrid > li > a > .catalog-tile-value{grid-column:2;grid-row:3;justify-self:end;text-align:right;white-space:nowrap;align-self:start}
+/* Selected hybrid rarity design: a full-width name/badge row, code and price stay independent. */
+.cardlinks.visualgrid > li > a > .catalog-card-title{grid-column:1/-1;grid-row:2;display:flex;gap:5px;align-items:flex-start;justify-content:space-between;min-width:0}
+.cardlinks.visualgrid .catalog-card-title > strong{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.catalog-rarity-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:21px;max-width:100%;border:1px solid #8b6a39;border-radius:5px;padding:2px 6px;background:linear-gradient(180deg,#2c2317,#1b1712 50%,#110f0d);color:#e2c18a;font-weight:750;font-size:10px;line-height:1.2;white-space:nowrap;letter-spacing:.025em;box-shadow:inset 0 1px #d6ad6333}
+.catalog-rarity-badge.gold{color:#211608;border-color:#c09a55;background:linear-gradient(180deg,#8a632c 0%,#d2aa57 18%,#f0d99c 36%,#e5bd68 49%,#a87c37 72%,#d4b06d 100%);box-shadow:inset 0 1px #fff1,0 1px 2px #0007;text-shadow:0 .5px #fff3}
+@media(min-width:600px){.catalog-rarity-badge{font-size:11px;min-height:23px;padding-inline:7px}}
+@media(max-width:350px){.catalog-rarity-badge{padding-inline:4px;font-size:9px}}
+
 /* Shared printed number: a discreet extra line only when editions differ. */
 .cardlinks.visualgrid > li > a > small.catalog-set-label{grid-column:1/-1;grid-row:4;min-width:0;font-size:11px;line-height:1.25;color:#aaa5a5;overflow-wrap:anywhere;white-space:normal;margin-top:-2px}
 /* Compact, native sorting control beside the results rather than a full-width filter. */
