@@ -3,7 +3,7 @@ import urllib.parse
 import argparse, sqlite3, json, pathlib, re, html, collections, hashlib, shutil
 from catalog_visibility import card_is_public
 from catalog_set_labels import labels_for, set_label_markup
-from catalog_rarity_badges import title_html
+from catalog_rarity_badges import title_html, write_assets
 P=pathlib.Path(__file__).resolve().parents[1]/'public'; BASE='https://kayouexchange.com'
 def esc(s): return html.escape(str(s),quote=True)
 def display_rarity(s): return re.sub(r'^Diamond\s+', '\u25c7 ', str(s or ''), flags=re.I)
@@ -43,6 +43,7 @@ for row in rows:
  seen_paths.add(path); groups[franchise].append((r,path,image)); index.append({'name':character,'number':number,'collection':franchise,'rarity':rarity,'series':series,'language':language,'variant':variant,'url':path,'image':image})
 if not index: raise SystemExit('No valid catalog records; existing site unchanged')
 set_labels=labels_for(index)
+write_assets(index,P)
 # Rebuild only the deployment artwork set; source artwork remains in the authorized source directory.
 used_art={pathlib.Path(item['image']).name for item in index if item['image'].startswith('/catalog-art/')}
 for deployed in (P/'catalog-art').glob('*'):

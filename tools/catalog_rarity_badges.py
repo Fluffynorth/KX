@@ -28,7 +28,38 @@ def badge_tone(collection, rarity):
         return 'gold'
     return 'gold' if base in GOLD.get(collection,'').split() else 'obsidian'
 def badge_html(collection, rarity):
-    label=rarity_label(rarity)
-    return '<span class="catalog-rarity-badge '+badge_tone(collection,rarity)+'">'+escape(label or 'Unknown',quote=True)+'</span>'
+    label=rarity_label(rarity) or 'Unknown'
+    tone=badge_tone(collection,rarity)
+    return '<span class="catalog-rarity-badge '+tone+'"><img class="catalog-rarity-art" src="'+badge_path(tone,label)+'" alt="'+escape(label,quote=True)+'" width="'+str(badge_width(label))+'" height="21"></span>'
 def title_html(name_html, collection, rarity):
     return '<div class="catalog-card-title"><strong>'+name_html+'</strong>'+badge_html(collection,rarity)+'</div>'
+
+def badge_width(label):
+    return max(26, 14+len(label)*7)
+def badge_path(tone, label):
+    return '/rarity-badges/'+tone+'-'+label.encode('utf-8').hex()+'.svg'
+def badge_svg(tone,label):
+    w=badge_width(label)
+    if tone=='gold':
+        gradient='<stop offset="0" stop-color="#8a632c"/><stop offset=".18" stop-color="#d2aa57"/><stop offset=".36" stop-color="#f5dfa6"/><stop offset=".49" stop-color="#edc97c"/><stop offset=".72" stop-color="#b28b4b"/><stop offset="1" stop-color="#e2bf7d"/>'
+        line='#d2ad67';ink='#211608';texture='<rect x="1" y="1" width="'+str(w-2)+'" height="19" rx="4" fill="url(#grain)" opacity=".14"/>'
+    else:
+        gradient='<stop offset="0" stop-color="#2c2317"/><stop offset=".5" stop-color="#1b1712"/><stop offset="1" stop-color="#110f0d"/>'
+        line='#8b6a39';ink='#e2c18a';texture=''
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="'+str(w)+'" height="21" viewBox="0 0 '+str(w)+' 21">'
+            '<defs><linearGradient id="foil" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">'+gradient+'</linearGradient>'
+            '<pattern id="grain" width="3" height="2" patternUnits="userSpaceOnUse"><path d="M0 .4H3" stroke="#fff" stroke-width=".4"/><path d="M0 1.4H3" stroke="#4b3215" stroke-width=".22"/></pattern></defs>'
+            '<rect x=".5" y=".5" width="'+str(w-1)+'" height="20" rx="5" fill="url(#foil)" stroke="'+line+'"/>'
+            +texture+'<text x="'+str(w/2)+'" y="14.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" fill="'+ink+'">'+escape(label)+'</text></svg>')
+def write_assets(entries, public):
+    directory=public/'rarity-badges'
+    directory.mkdir(exist_ok=True)
+    used={}
+    for x in entries:
+        label=rarity_label(x.get('rarity')) or 'Unknown'
+        tone=badge_tone(x.get('collection'),x.get('rarity'))
+        filename=badge_path(tone,label).rsplit('/',1)[1]
+        used[filename]=badge_svg(tone,label)
+    for filename,svg in used.items():
+        (directory/filename).write_text(svg,encoding='utf-8')
+    return len(used)
