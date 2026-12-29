@@ -53,5 +53,1127 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/cards/winx-club/wfd01-ar-001-4616735f13da/",
+      "destination": "/cards/winx-club/wfd01-ar-007-7cf3f3cc6476/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/winx-club/wfd01-ar-002-57c04521101f/",
+      "destination": "/cards/winx-club/wfd01-ar-008-1ea90c895034/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/winx-club/wfd01-ar-003-644382068d38/",
+      "destination": "/cards/winx-club/wfd01-ar-009-2bfdfcf7af98/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/winx-club/wfd01-ar-004-bf7a70b1e738/",
+      "destination": "/cards/winx-club/wfd01-ar-010-9ec58dce6b69/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/winx-club/wfd01-ar-005-1a03596ffb42/",
+      "destination": "/cards/winx-club/wfd01-ar-011-60b5b9f547c1/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/winx-club/wfd01-ar-006-9f51da0267a8/",
+      "destination": "/cards/winx-club/wfd01-ar-012-306266d6fc06/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-050-3cc8748cb274/",
+      "destination": "/cards/naruto/nrea01-r-050-2024f39abb33/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-049-d1f6715f264b/",
+      "destination": "/cards/naruto/nrea01-r-049-03b7873336e2/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-048-dbe405230391/",
+      "destination": "/cards/naruto/nrea01-r-048-c8ec50fc844d/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-047-b8b8df414262/",
+      "destination": "/cards/naruto/nrea01-r-047-f43e0ab1d338/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-046-c3785a9efca9/",
+      "destination": "/cards/naruto/nrea01-r-046-1cd416ba0639/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-045-385c895d7c68/",
+      "destination": "/cards/naruto/nrea01-r-045-1dd507d5e7fa/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-044-a1cef14cf6cd/",
+      "destination": "/cards/naruto/nrea01-r-044-c2f95bcd158b/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-043-a632711b69c5/",
+      "destination": "/cards/naruto/nrea01-r-043-6b01a5c8eba9/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-042-fbf863a358aa/",
+      "destination": "/cards/naruto/nrea01-r-042-f78d5026d2a7/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-041-f93e5a386f49/",
+      "destination": "/cards/naruto/nrea01-r-041-4f5c87549aba/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-040-1acc73cdb41e/",
+      "destination": "/cards/naruto/nrea01-r-040-72c6ece7f643/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-039-bf81b3ab5406/",
+      "destination": "/cards/naruto/nrea01-r-039-b96f84a26ed0/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-038-d030ec45f01d/",
+      "destination": "/cards/naruto/nrea01-r-038-3d4841a72242/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-037-1ca8d84419d2/",
+      "destination": "/cards/naruto/nrea01-r-037-1c522cf10011/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-036-5ab8e0a2ae34/",
+      "destination": "/cards/naruto/nrea01-r-036-de23831d42f8/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-035-fad537b81143/",
+      "destination": "/cards/naruto/nrea01-r-035-314be6a95f7a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-034-3c9a3f1923d3/",
+      "destination": "/cards/naruto/nrea01-r-034-62b571e96a56/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-033-428997b7cc69/",
+      "destination": "/cards/naruto/nrea01-r-033-9ebc37e20446/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-032-046f3ee3c011/",
+      "destination": "/cards/naruto/nrea01-r-032-c57358339a55/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-031-a47569a1377d/",
+      "destination": "/cards/naruto/nrea01-r-031-e3da1ecfe044/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-030-0266597fb4a8/",
+      "destination": "/cards/naruto/nrea01-r-030-70c3b5bef389/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-029-bb1358141d39/",
+      "destination": "/cards/naruto/nrea01-r-029-cbe8f4d6e04d/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-028-691ce77748a3/",
+      "destination": "/cards/naruto/nrea01-r-028-5e0af89c9342/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-027-bfac915fa73e/",
+      "destination": "/cards/naruto/nrea01-r-027-ae20e2794b0a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-026-643daff36104/",
+      "destination": "/cards/naruto/nrea01-r-026-78b48759f3ea/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-025-ae007213fcd7/",
+      "destination": "/cards/naruto/nrea01-r-025-082740a57524/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-024-c44a1d708611/",
+      "destination": "/cards/naruto/nrea01-r-024-013c828cef97/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-023-150f7ece33aa/",
+      "destination": "/cards/naruto/nrea01-r-023-fac9c4854cf2/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-022-1c7a29edac28/",
+      "destination": "/cards/naruto/nrea01-r-022-556b1e1cb388/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-021-23e165e1afbc/",
+      "destination": "/cards/naruto/nrea01-r-021-332255abcd14/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-020-64d6f61d4b3c/",
+      "destination": "/cards/naruto/nrea01-r-020-213303f81270/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-019-800f3c8c8e78/",
+      "destination": "/cards/naruto/nrea01-r-019-39186ff0ba34/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-018-b9636a0c9f37/",
+      "destination": "/cards/naruto/nrea01-r-018-b08f5dd993d2/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-017-bc91abc40541/",
+      "destination": "/cards/naruto/nrea01-r-017-d8d07827189e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-016-16bb3f0d2c67/",
+      "destination": "/cards/naruto/nrea01-r-016-e2d491e27040/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-015-6d10dc8da1e4/",
+      "destination": "/cards/naruto/nrea01-r-015-4256c39f7830/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-014-3a1be44de3aa/",
+      "destination": "/cards/naruto/nrea01-r-014-407b937b1a21/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-013-7b51c40b63af/",
+      "destination": "/cards/naruto/nrea01-r-013-48044bd67f9b/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-012-96f58b7ffe92/",
+      "destination": "/cards/naruto/nrea01-r-012-1df0a501a469/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-011-26d20ce9b4fd/",
+      "destination": "/cards/naruto/nrea01-r-011-5503eb13983a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-010-952ce4b1fde3/",
+      "destination": "/cards/naruto/nrea01-r-010-b098d42c4fc2/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-009-59b52f440315/",
+      "destination": "/cards/naruto/nrea01-r-009-9a3927bba0f9/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-008-7a82350f6d5e/",
+      "destination": "/cards/naruto/nrea01-r-008-b1776024370e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-007-fe29ec23d401/",
+      "destination": "/cards/naruto/nrea01-r-007-d70bd4aee649/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-006-04932c1fdace/",
+      "destination": "/cards/naruto/nrea01-r-006-63fbcc59bfe0/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-005-23842e8c48f6/",
+      "destination": "/cards/naruto/nrea01-r-005-95be41418c23/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-004-2a88ceb804af/",
+      "destination": "/cards/naruto/nrea01-r-004-20edddbb3056/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-003-b3473f3752a0/",
+      "destination": "/cards/naruto/nrea01-r-003-10b4824f95d9/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-002-d5de10baf3a9/",
+      "destination": "/cards/naruto/nrea01-r-002-17b43717783e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-r-001-08dac06433ea/",
+      "destination": "/cards/naruto/nrea01-r-001-db35278b90fc/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-020-8002018b0bf2/",
+      "destination": "/cards/naruto/nrea01-sr-020-0e5b142a5e15/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-019-01e2eb468a49/",
+      "destination": "/cards/naruto/nrea01-sr-019-6c37341bbb25/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-018-e3dd2d3b1ac2/",
+      "destination": "/cards/naruto/nrea01-sr-018-d78c27fcf08c/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-017-8632e9b9bd15/",
+      "destination": "/cards/naruto/nrea01-sr-017-1d70ce132be6/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-016-6be9cfd922b3/",
+      "destination": "/cards/naruto/nrea01-sr-016-e3d61183e705/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-015-1095ee1fe1e1/",
+      "destination": "/cards/naruto/nrea01-sr-015-ce707ac00b99/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-014-1d227ea63361/",
+      "destination": "/cards/naruto/nrea01-sr-014-b64e964925cd/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-013-6d707f34fd6d/",
+      "destination": "/cards/naruto/nrea01-sr-013-7968c9d2c058/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-012-7de79713d7e1/",
+      "destination": "/cards/naruto/nrea01-sr-012-4750ddabad8e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-011-42b246f286fa/",
+      "destination": "/cards/naruto/nrea01-sr-011-f073ed3acedb/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-010-5a8d832b6b92/",
+      "destination": "/cards/naruto/nrea01-sr-010-0050609049e1/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-009-d097cce2798d/",
+      "destination": "/cards/naruto/nrea01-sr-009-c7c09824f263/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-008-d2e2638e4ed7/",
+      "destination": "/cards/naruto/nrea01-sr-008-ce27c710b972/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-007-e1d1584edef8/",
+      "destination": "/cards/naruto/nrea01-sr-007-a7e13fef361f/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-006-2ab801b3757f/",
+      "destination": "/cards/naruto/nrea01-sr-006-f48b8d60d92d/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-005-92a537b16137/",
+      "destination": "/cards/naruto/nrea01-sr-005-d502be2c0899/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-004-9265b87f98c9/",
+      "destination": "/cards/naruto/nrea01-sr-004-8824b3d90397/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-003-619904128567/",
+      "destination": "/cards/naruto/nrea01-sr-003-833f54b2fa36/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-002-cfcac07e7df4/",
+      "destination": "/cards/naruto/nrea01-sr-002-f78708d2e342/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sr-001-d0a509dea389/",
+      "destination": "/cards/naruto/nrea01-sr-001-902fd0162775/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-024-63b36b0f03ad/",
+      "destination": "/cards/naruto/nrea01-ssr-024-105e879491c5/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-023-90dbfa8e1145/",
+      "destination": "/cards/naruto/nrea01-ssr-023-c7bd749ef5f3/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-022-e35a50650d06/",
+      "destination": "/cards/naruto/nrea01-ssr-022-741a5b70acd8/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-021-5b7d4cb57c49/",
+      "destination": "/cards/naruto/nrea01-ssr-021-76e93632e388/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-020-ff0a817355c6/",
+      "destination": "/cards/naruto/nrea01-ssr-020-3add195c502f/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-019-f4ca1eb7367e/",
+      "destination": "/cards/naruto/nrea01-ssr-019-38c15691ed09/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-018-2ecbda51008b/",
+      "destination": "/cards/naruto/nrea01-ssr-018-cf65caec32ad/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-017-82d225834e61/",
+      "destination": "/cards/naruto/nrea01-ssr-017-80e3b283849d/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-016-7da38e01b0c7/",
+      "destination": "/cards/naruto/nrea01-ssr-016-5562d0adf0d0/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-015-b267e14e62b3/",
+      "destination": "/cards/naruto/nrea01-ssr-015-b930452b06de/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-014-d8d466991a12/",
+      "destination": "/cards/naruto/nrea01-ssr-014-f3a25fdd1e09/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-013-ef8e3c8dddab/",
+      "destination": "/cards/naruto/nrea01-ssr-013-4662f81e92e2/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-012-4cce8da00c22/",
+      "destination": "/cards/naruto/nrea01-ssr-012-2eec487dbd81/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-011-b773505c797e/",
+      "destination": "/cards/naruto/nrea01-ssr-011-ad3d9d067e8e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-010-38fef4e04e99/",
+      "destination": "/cards/naruto/nrea01-ssr-010-83cf2bb63bc0/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-009-9b4ba3bc8ea0/",
+      "destination": "/cards/naruto/nrea01-ssr-009-bc66b9a5561f/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-008-b7c712471221/",
+      "destination": "/cards/naruto/nrea01-ssr-008-25e4eed5dfdd/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-007-4e3f45b37a9e/",
+      "destination": "/cards/naruto/nrea01-ssr-007-513affa32064/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-006-90ad0fcfb5c0/",
+      "destination": "/cards/naruto/nrea01-ssr-006-85a1778d5ea3/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-005-22ba73587385/",
+      "destination": "/cards/naruto/nrea01-ssr-005-cfc93fd455b1/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-004-1b69103fbb3e/",
+      "destination": "/cards/naruto/nrea01-ssr-004-f207fae63261/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-003-3aa8461a9519/",
+      "destination": "/cards/naruto/nrea01-ssr-003-265724370200/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-002-cc378fe841ab/",
+      "destination": "/cards/naruto/nrea01-ssr-002-bbd98eae7005/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ssr-001-1562ee1c4103/",
+      "destination": "/cards/naruto/nrea01-ssr-001-d831db3d2860/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-015-c32263596c97/",
+      "destination": "/cards/naruto/nrea01-ur-015-51bd002f5160/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-014-7966e92668d5/",
+      "destination": "/cards/naruto/nrea01-ur-014-a0d6b5f84e08/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-013-83072c2595a8/",
+      "destination": "/cards/naruto/nrea01-ur-013-f8c95393ac6a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-012-9f20cd8f4f69/",
+      "destination": "/cards/naruto/nrea01-ur-012-e31829c851a1/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-011-15442d455708/",
+      "destination": "/cards/naruto/nrea01-ur-011-dcd84b4cc35a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-010-27c42c7cc2d9/",
+      "destination": "/cards/naruto/nrea01-ur-010-661eb60e6aa6/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-009-aa39b0d248b9/",
+      "destination": "/cards/naruto/nrea01-ur-009-6a325d577d66/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-008-ab92c9eae19d/",
+      "destination": "/cards/naruto/nrea01-ur-008-7a8aecb9c054/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-007-ae1b41364bf2/",
+      "destination": "/cards/naruto/nrea01-ur-007-ab7ddd12b836/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-006-b87fae6e246c/",
+      "destination": "/cards/naruto/nrea01-ur-006-5d0f11f5f99e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-005-e10904cc388f/",
+      "destination": "/cards/naruto/nrea01-ur-005-cda11ecaa21d/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-004-cc05c1f53d91/",
+      "destination": "/cards/naruto/nrea01-ur-004-f2c6c3f738a9/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-003-74a9ef9dd22e/",
+      "destination": "/cards/naruto/nrea01-ur-003-8a54a6841b1d/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-002-dca67c9c4c21/",
+      "destination": "/cards/naruto/nrea01-ur-002-1366a6cdd4bb/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ur-001-951148fcb073/",
+      "destination": "/cards/naruto/nrea01-ur-001-97456d78cb05/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-mr-004-4621638f80ef/",
+      "destination": "/cards/naruto/nrea01-mr-004-6c77d46d9f97/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-mr-003-7a1c063695c7/",
+      "destination": "/cards/naruto/nrea01-mr-003-fd125ffbb196/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-mr-002-93644e3be6a9/",
+      "destination": "/cards/naruto/nrea01-mr-002-ec700823472a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-mr-001-f4eb1f82fe62/",
+      "destination": "/cards/naruto/nrea01-mr-001-6d57a435a776/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ar-010-17e74007f728/",
+      "destination": "/cards/naruto/nrea01-ar-010-c434bd8dd102/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ar-009-2152e368a1d4/",
+      "destination": "/cards/naruto/nrea01-ar-009-ca1ccda83bfc/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ar-008-f8a3a924eb40/",
+      "destination": "/cards/naruto/nrea01-ar-008-a6cb53ca91a1/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ar-007-a37942c7d6f9/",
+      "destination": "/cards/naruto/nrea01-ar-007-c2fa330e0f96/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ar-006-58d41c8f1a13/",
+      "destination": "/cards/naruto/nrea01-ar-006-155bfd81b1f7/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ar-005-8ab6ce163677/",
+      "destination": "/cards/naruto/nrea01-ar-005-4ef4bb11fa90/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ar-004-2ff8c7f340fc/",
+      "destination": "/cards/naruto/nrea01-ar-004-563bbbff8a99/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ar-003-8053378c592b/",
+      "destination": "/cards/naruto/nrea01-ar-003-989357338079/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ar-002-e2115b41438b/",
+      "destination": "/cards/naruto/nrea01-ar-002-10aabaaefa2d/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-ar-001-ced3d5463601/",
+      "destination": "/cards/naruto/nrea01-ar-001-29324247dd40/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sp-004-deb7a25a835e/",
+      "destination": "/cards/naruto/nrea01-sp-004-9ce18ed49eab/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sp-003-65a8b863f211/",
+      "destination": "/cards/naruto/nrea01-sp-003-cfd81365585d/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sp-002-623f556be511/",
+      "destination": "/cards/naruto/nrea01-sp-002-2243e1021028/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-sp-001-b289affaac74/",
+      "destination": "/cards/naruto/nrea01-sp-001-44e3dcd91759/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-cr-004-8c702582bad6/",
+      "destination": "/cards/naruto/nrea01-cr-004-0f054cd9b36a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-cr-003-9a2584abd771/",
+      "destination": "/cards/naruto/nrea01-cr-003-76f9a59b123a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-cr-002-0bb096d6c85a/",
+      "destination": "/cards/naruto/nrea01-cr-002-cb7e7000b7a2/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-cr-001-d7d5b33fc9f0/",
+      "destination": "/cards/naruto/nrea01-cr-001-145191f72960/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-cr-001-3348055aff3b/",
+      "destination": "/cards/naruto/nrea03-cr-001-43eb7a7d42d7/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-cr-002-07ea117ad6c9/",
+      "destination": "/cards/naruto/nrea03-cr-002-0bb08ae251b5/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-cr-003-d44f0ed44552/",
+      "destination": "/cards/naruto/nrea03-cr-003-92fb9342c4a2/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/naruto/nri01-cr-004-ece178a3ce41/",
+      "destination": "/cards/naruto/nrea03-cr-004-c671976ba4f5/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-001l3-3ff955198ffd/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-001l3-47afcb4257a4/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-002l3-8ce6c02d2564/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-002l3-75cd82e4e009/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-003l3-d946d5444a66/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-003l3-807cc0cd6b23/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-004l3-8c0e1ba51246/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-004l3-6c84cf40d264/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-005l3-7cfd1fc2ea79/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-005l3-8ad5cde12f63/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-006l3-9176c703726b/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-006l3-9089f9904162/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-007l3-50ec552c6402/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-007l3-5146b3a67b0a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-008l3-ff22e8fec177/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-008l3-6b88c50a063d/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-009l3-db124e040b79/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-009l3-9e44d6511d10/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-010l3-28e1e510651c/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-010l3-0feda737c812/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-011l3-589875c86dab/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-011l3-4c1cf5ce91cb/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-012l3-8b5ef2e41db6/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-012l3-ee65eb2290e4/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-013l3-030b33547c17/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-013l3-5e83bd90c880/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-014l3-11c833c626cb/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-014l3-81afc042ae4c/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-015l3-29fd199f7969/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-015l3-379e145b5a18/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-016l3-0dafdbe54036/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-016l3-08dab62f347e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-017l3-d17d6c699276/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-017l3-db5229630d2e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-018l3-13b21413c122/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-018l3-237a5fabf98a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-019l3-f10126227e64/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-019l3-00ff627fd706/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-020l3-d65cbad06128/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-020l3-cf3b2b07dc9a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-021l3-6f2d9f8202c3/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-021l3-88550e338da9/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-022l3-4dc6f9642d1a/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-022l3-ab285e798716/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-023l3-7aad133a64ef/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-023l3-deace685f04a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-024l3-dbd34f4eb27f/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-024l3-1015931e4918/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-025l3-012aeb482e43/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-025l3-8f0d3fbe8d95/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-026l3-5aade2c57370/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-026l3-0ad000fd68dc/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-027l3-7b4f87fdfa0f/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-027l3-98044dc602b5/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-028l3-804237821a65/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-028l3-871c45dfc7a0/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-029l3-1dab89f00a96/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-029l3-2c6cdce086cc/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-030l3-61c8f3133340/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-030l3-e3c919c3e9be/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-031l3-d509847c5991/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-031l3-bd7125a7aa15/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-032l3-aa737d3f23cd/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-032l3-6451f54bfeaa/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-033l3-0cd7cb4e8904/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-033l3-ae623c0e6cde/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-034l3-5e1954365fee/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-034l3-4e1dc4d00c77/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-035l3-4b074fdd825f/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-035l3-b94b3973982e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-036l3-8b86c2c3bcd6/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-036l3-1be257b85918/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-037l3-46721571b1bb/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-037l3-8f7e295d8b41/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-038l3-0a965751ccf9/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-038l3-a43468ce5f21/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-039l3-7916d4573862/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-039l3-75b4fe7461e2/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-040l3-e4ee68bdc7d1/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-040l3-c0f99f23f7d5/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-041l3-4e86d81a3410/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-041l3-d9977647de3e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-042l3-6ca58217479b/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-042l3-36aad3dea8bd/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-043l3-60c8bb4b8c97/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-043l3-2ce24fcadefd/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-044l3-7ae45382e57f/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-044l3-6b5ebdd7a32b/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-045l3-d69102cc2195/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-045l3-7e5027c563a2/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-046l3-660dc87678c1/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-046l3-f1efc75a5fcd/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-047l3-128577ed1617/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-047l3-56b2c7ab1612/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-048l3-59a89b197170/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-048l3-6e0d23a5907a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-049l3-8c1f057afa2e/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-049l3-cd51fa6e51e0/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-050l3-d12a998aa896/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-050l3-67e78809bd6f/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-051l3-fb46a2170ab9/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-051l3-ab456b37d76f/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-052l3-708e0dc7fc8d/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-052l3-0324fa0f7550/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-053l3-8e850b3d2b6b/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-053l3-309351fdc3b4/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme001-ssr-054l3-b318e2505c07/",
+      "destination": "/cards/my-little-pony/mlpme01-ssr-054l3-a1db2757b701/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-001l1-e9e237504c7c/",
+      "destination": "/cards/my-little-pony/rbe02-fr-001l1-92a852097561/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-002l1-2541947a4816/",
+      "destination": "/cards/my-little-pony/rbe02-fr-002l1-eacfd181448f/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-003l1-22a15eaa88e1/",
+      "destination": "/cards/my-little-pony/rbe02-fr-003l1-cb07b8d7f68e/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-004l1-a492ad9eab33/",
+      "destination": "/cards/my-little-pony/rbe02-fr-004l1-c2f9cf26242b/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-005l1-7c6140f2d02f/",
+      "destination": "/cards/my-little-pony/rbe02-fr-005l1-4864cc0276cf/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-006l1-79c9b12433fc/",
+      "destination": "/cards/my-little-pony/rbe02-fr-006l1-e3d815a97207/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-007l1-e41332761ffd/",
+      "destination": "/cards/my-little-pony/rbe02-fr-007l1-65677f22d084/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-008l1-bae00352b6c9/",
+      "destination": "/cards/my-little-pony/rbe02-fr-008l1-f2f269b1d911/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-009l1-3a391778adee/",
+      "destination": "/cards/my-little-pony/rbe02-fr-009l1-b441fcad966f/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-010l1-18ea5b3636bc/",
+      "destination": "/cards/my-little-pony/rbe02-fr-010l1-ff3ad8584701/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-011l1-b4120c54c7d5/",
+      "destination": "/cards/my-little-pony/rbe02-fr-011l1-4c30dae0581a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-012l1-341419ee37d8/",
+      "destination": "/cards/my-little-pony/rbe02-fr-012l1-b7e97953afe5/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-013l1-ffc0a6e5d806/",
+      "destination": "/cards/my-little-pony/rbe02-fr-013l1-354e0b74c98f/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-014l1-7772eff73315/",
+      "destination": "/cards/my-little-pony/rbe02-fr-014l1-999e278791a1/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-015l1-fe8234f8b820/",
+      "destination": "/cards/my-little-pony/rbe02-fr-015l1-6046ecb221a4/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-016l1-947d685b5f5f/",
+      "destination": "/cards/my-little-pony/rbe02-fr-016l1-d7940d31c8f7/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-017l1-50215d9f1434/",
+      "destination": "/cards/my-little-pony/rbe02-fr-017l1-34697c3b2850/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/bre02-fr-018l1-299b5dcbe0cb/",
+      "destination": "/cards/my-little-pony/rbe02-fr-018l1-3dfbde858796/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-30l3-350125793b94/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-030l3-31e0daa5e53a/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-31l3-92aedd1b0379/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-031l3-997543785f48/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-32l3-d6b994cfaa77/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-032l3-6afe4ccef1c9/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-33l3-97f2607c7f20/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-033l3-edd1736a18ac/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-34l3-dd59c1528d67/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-034l3-05df9181399c/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-35l3-5f7182c799ef/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-035l3-7dcd690d8f63/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-36l3-01ef86a1b698/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-036l3-6c95c266fd6c/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-37l3-2202b3ef483e/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-037l3-a1516f8e6a39/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-38l3-1eb31a906bd5/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-038l3-088c877a8003/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-39l3-8eadfc71fc3f/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-039l3-4d803f2ff0ec/",
+      "permanent": true
+    },
+    {
+      "source": "/cards/my-little-pony/mlpme03-ssr-40l3-ff338cb55eb7/",
+      "destination": "/cards/my-little-pony/mlpme03-ssr-040l3-de0788cd5b15/",
+      "permanent": true
+    }
   ]
 }

@@ -113,7 +113,7 @@
         Number(b.name.toLowerCase().includes(term)) - Number(a.name.toLowerCase().includes(term));
       const matches = data.filter(x =>
         Object.entries(controls).every(([k,s]) => !s.value || x[k] === s.value) &&
-        (!term || [x.name,x.number,x.collection,x.rarity,x.series].some(v => String(v || '').toLowerCase().includes(term)))
+        (!term || [x.name,x.number,x.collection,x.rarity,x.series,...(x.print_aliases || [])].some(v => String(v || '').toLowerCase().includes(term)))
       ).sort((a,b) => {
         if (sort.value === 'name-asc' || sort.value === 'name-desc') {
           const delta = a.name.localeCompare(b.name, undefined, {sensitivity:'base'});
