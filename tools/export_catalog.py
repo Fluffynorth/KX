@@ -64,3 +64,5 @@ page('/es/','Catálogo de cartas Kayou','Busca cartas Kayou por número o person
 # Reapply public landing-page SEO without changing generated card records.
 from improve_discovery import apply as apply_discovery
 apply_discovery(P)
+from extend_discovery import apply as apply_extended_discovery
+apply_extended_discovery(P)

@@ -148,6 +148,9 @@ def main():
                 raise ValueError("Written page does not match verified plan")
         if json.loads(index_path.read_text(encoding="utf-8")) != index:
             raise ValueError("Written catalog does not match verified plan")
+        # Regenerate set checklists from the verified public aggregate index.
+        from extend_discovery import apply as update_set_discovery
+        update_set_discovery(PUBLIC)
         print("PASS: all card pages and public index verified")
 if __name__ == "__main__":
     main()
