@@ -82,7 +82,7 @@ def apply(public=P):
         desc=f"Browse {len(rows):,} {franchise} Kayou {name} card entries with images, printed card numbers, rarity and market values where available."
         rarities=Counter(r.get("rarity") or "Unrecorded" for r in rows)
         priced=sum("market_value_cents" in r for r in rows)
-        rare=''.join(f'<span class="kx-rarity-stat"><b>{e(re.sub(r"^Diamond\\s+", "◇ ", rarity, flags=re.I))}</b> {n}</span>' for rarity,n in sorted(rarities.items()))
+        rare=''.join(f'<span class="kx-rarity-stat"><b>{e(re.sub("^Diamond"+chr(92)+"s+", "◇ ", rarity, flags=re.I))}</b> {n}</span>' for rarity,n in sorted(rarities.items()))
         hero=f'<div class="pagehero kx-set-hero"><div class="kicker">{e(franchise)} / KAYOU CHECKLIST</div><h1>{e(name)}</h1><p>{e(franchise)} Kayou card list &amp; market values.</p><div class="kx-set-stats"><div><b>{len(rows):,}</b><span>Catalog entries</span></div><div><b>{len(rarities)}</b><span>Rarity codes</span></div><div><b>{priced:,}</b><span>Priced cards</span></div></div><details class="kx-seo-sets"><summary>Rarity breakdown</summary><div class="kx-rarity-list">{rare}</div></details><div class="kx-seo-links"><a href="{e(card_path(rows[0]))}">All {e(franchise)} cards</a><a href="/guides/card-values/">About card values</a></div></div>'
         # Use the original, already validated static card tiles in exactly the same order.
         tilelist=''.join(tiles[r["url"]] for r in sorted(rows,key=lambda r:(r["number"],r["name"],r["rarity"],r["variant"])))
