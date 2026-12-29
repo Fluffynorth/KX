@@ -83,3 +83,6 @@ The exporter reapplies tools/improve_discovery.py to the public catalog. Run it 
 
 ## Set-level search discovery
 The catalog exporter and valuation publisher rebuild tools/extend_discovery.py. It creates an exact set directory and set checklist pages using existing card tiles, adds card-specific metadata, images and breadcrumbs, and refreshes set price counts when valuations are published. It keeps existing card canonical URLs, share routes, artwork, raw valuations, deep links and checkout rewrites unchanged. Run independently from the existing published JSON if needed.
+
+## Collector-first site presentation
+The set SEO generator finishes with tools/polish_discovery.py to keep the original compact browsing experience. It consolidates guides, preserves artwork-led collection tiles and keeps SEO metadata and canonical URLs intact. It is safe to run after any catalog refresh; it does not modify card data or prices.

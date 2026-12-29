@@ -42,4 +42,6 @@
     });
     grid.replaceChildren(...ordered.map(x=>x.tile));
   };
+  const requestedSort = new URLSearchParams(location.search).get("sort");
+  if (["name-asc","name-desc","value-desc","value-asc"].includes(requestedSort)) { select.value=requestedSort; select.onchange(); }
 })();

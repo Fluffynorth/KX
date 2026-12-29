@@ -110,4 +110,8 @@ def apply(public=P):
     plan[css]=old if "/* kx-seo: compact discovery controls */" in old else old+fragment
     for file,text in plan.items(): write(file,text)
     print(f"PASS: {len(data):,} catalog entries preserved; {len(groups)} collection landing pages, two guides and sitemap updated.")
-if __name__ == "__main__": apply()
+if __name__ == "__main__":
+    apply()
+    if (P/"sets/index.html").is_file():
+        from extend_discovery import apply as extended
+        extended(P)
