@@ -77,3 +77,6 @@ After regenerating the static catalog, run tools/publish_valuations.py from this
 
 ### Temporary catalog visibility
 Only English-edition cards are published. The full production catalog is retained. The shared policy in `tools/catalog_visibility.py` controls future exports and valuation publication. When authorized to restore Chinese editions, add Chinese to the policy, then run the catalog exporter with its usual full database and authorized art source plus `--canonical-index` pointing to the saved pre-filter catalog.json (or the full index from commit 525cecbb0), then refresh valuations. Verify the canonical URLs, card counts, and deployed images before publishing. Website interface language translations are unchanged.
+
+## Organic search discovery
+The exporter reapplies tools/improve_discovery.py to the public catalog. Run it independently to update franchise titles, descriptions, set-filter links, price and digital-binder guides, and the sitemap. It never modifies catalog.json or individual card pages. The mobile app remains marked as coming soon until its release.
