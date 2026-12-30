@@ -110,6 +110,7 @@
       }
       const relevance = (a,b) =>
         Number(b.number.toLowerCase() === term) - Number(a.number.toLowerCase() === term) ||
+        Number([b.number,...(b.print_aliases || [])].some(v => v.toLowerCase() === term)) - Number([a.number,...(a.print_aliases || [])].some(v => v.toLowerCase() === term)) ||
         Number(b.name.toLowerCase().includes(term)) - Number(a.name.toLowerCase().includes(term));
       const matches = data.filter(x =>
         Object.entries(controls).every(([k,s]) => !s.value || x[k] === s.value) &&

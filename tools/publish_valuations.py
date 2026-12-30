@@ -5,6 +5,7 @@ Run without --apply to validate and report counts. Existing card URLs and artwor
 import argparse, collections, datetime, html, json, os, pathlib, re, sqlite3, sys, time
 
 from catalog_visibility import card_is_public
+from catalog_printed_codes import canonical_identity
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -14,7 +15,7 @@ SITE_FIELDS = ("collection","number","name","rarity","series","language","varian
 MARKER = re.compile(r'<p>Market value: not yet published\.</p>|<p class="catalog-market-value">.*?</p>', re.S)
 VALUE_FIELDS = ("market_value_cents", "market_value_kind", "market_value_source", "market_value_as_of")
 def identity(values):
-    return tuple(str(v or "").strip() for v in values)
+    return canonical_identity(tuple(str(v or "").strip() for v in values))
 
 def source_label(v):
     if v["value_kind"] == "sales":
@@ -127,7 +128,7 @@ def main():
                 kind = v["value_kind"]
                 entry.update(market_value_cents=amount, market_value_kind=kind, market_value_source=label, market_value_as_of=as_of)
                 price = f"${amount/100:,.2f}"
-                details = f"USD · Near Mint · Raw · {label} · As of {as_of}"
+                details = f"USD · Near Mint · Raw · {label} · Value calculated as of {as_of}"
                 markup = f'<p class="catalog-market-value">Market value: <strong title="{html.escape(details,quote=True)}">{price}</strong></p>'
                 counts[kind] += 1
                 franchise_counts[key[0]] += 1

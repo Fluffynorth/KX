@@ -2,6 +2,7 @@
 import urllib.parse
 import argparse, sqlite3, json, pathlib, re, html, collections, hashlib, shutil
 from catalog_visibility import card_is_public
+from catalog_printed_codes import canonical_identity, printed_number, scroll_fields
 from catalog_set_labels import labels_for, set_label_markup
 from catalog_rarity_badges import title_html, write_assets
 P=pathlib.Path(__file__).resolve().parents[1]/'public'; BASE='https://kayouexchange.com'
@@ -21,7 +22,7 @@ prior_paths={}
 existing_index=args.canonical_index or P/'catalog.json'
 if existing_index.is_file():
  for item in json.loads(existing_index.read_text(encoding='utf-8')):
-  k=tuple(str(item.get(x) or '').strip() for x in ('collection','number','name','rarity','series','language','variant'))
+  k=canonical_identity(tuple(str(item.get(x) or '').strip() for x in ('collection','number','name','rarity','series','language','variant')))
   u=item.get('url','')
   legacy_sea_url=(k[:3]==('Naruto','NREA02-◇UR-004L3','Itachi Uchiha (SEA exclusive)') and u=='/cards/naruto/nrea02-ur-004sea-d5ef41aa9356/')
   if not re.fullmatch(r'/cards/[a-z0-9-]+/[a-z0-9-]+-[a-f0-9]{12}/',u) or (not u.startswith(f'/cards/{slug(k[0])}/{slug(k[1])}-') and not legacy_sea_url):
@@ -38,10 +39,12 @@ for row in rows:
   dest=P/image.lstrip('/'); dest.parent.mkdir(exist_ok=True); shutil.copyfile((args.art_dir or db.parent/'catalog_art')/dest.name,dest)
  else: image=''
  franchise,number,character,rarity,series,language,variant=r
- if not franchise or not number or tuple(r) in seen: continue
- seen.add(tuple(r)); key=hashlib.sha256(json.dumps(r).encode()).hexdigest()[:12]; path=prior_paths.get(tuple(r),f'/cards/{slug(franchise)}/{slug(number)}-{key}/');
+ identity=canonical_identity(tuple(r))
+ if not franchise or not number or identity in seen: continue
+ seen.add(identity); key=hashlib.sha256(json.dumps(list(identity)).encode()).hexdigest()[:12]; path=prior_paths.get(identity,f'/cards/{slug(franchise)}/{slug(identity[1])}-{key}/');
+ r[1]=number=printed_number(identity)
  if path in seen_paths:raise ValueError('Duplicate canonical card URL')
- seen_paths.add(path); groups[franchise].append((r,path,image)); index.append({'name':character,'number':number,'collection':franchise,'rarity':rarity,'series':series,'language':language,'variant':variant,'url':path,'image':image,**({'print_aliases':list(EARTH_PHYSICAL_ALIASES[(series,number)])} if franchise=='Naruto' and (series,number) in EARTH_PHYSICAL_ALIASES else {'print_aliases':[number,number.replace('MLPME01-SSR-','MLPME001-SSR-',1)]} if franchise=='My Little Pony' and series=='Moon Edition' and variant=='Series 1' and re.fullmatch(r'MLPME01-SSR-(?:00[1-9]|0[1-4][0-9]|05[0-4])L3',number) else {'print_aliases':[number,number.replace('RBE02-FR-','BRE02-FR-',1)]} if franchise=='My Little Pony' and series=='Rainbow Edition' and variant=='Series 2' and re.fullmatch(r'RBE02-FR-(?:00[1-9]|01[0-8])L1',number) else {'print_aliases':[number,number.replace('MLPME03-SSR-0','MLPME03-SSR-',1)]} if franchise=='My Little Pony' and series=='Moon Edition' and variant=='Series 3' and re.fullmatch(r'MLPME03-SSR-0(?:3[0-9]|40)L3',number) else {})})
+ seen_paths.add(path); groups[franchise].append((r,path,image)); index.append({'name':character,'number':number,'collection':franchise,'rarity':rarity,'series':series,'language':language,'variant':variant,'url':path,'image':image,**scroll_fields(identity),**({'print_aliases':list(EARTH_PHYSICAL_ALIASES[(series,number)])} if franchise=='Naruto' and (series,number) in EARTH_PHYSICAL_ALIASES else {'print_aliases':[number,number.replace('MLPME01-SSR-','MLPME001-SSR-',1)]} if franchise=='My Little Pony' and series=='Moon Edition' and variant=='Series 1' and re.fullmatch(r'MLPME01-SSR-(?:00[1-9]|0[1-4][0-9]|05[0-4])L3',number) else {'print_aliases':[number,number.replace('RBE02-FR-','BRE02-FR-',1)]} if franchise=='My Little Pony' and series=='Rainbow Edition' and variant=='Series 2' and re.fullmatch(r'RBE02-FR-(?:00[1-9]|01[0-8])L1',number) else {'print_aliases':[number,number.replace('MLPME03-SSR-0','MLPME03-SSR-',1)]} if franchise=='My Little Pony' and series=='Moon Edition' and variant=='Series 3' and re.fullmatch(r'MLPME03-SSR-0(?:3[0-9]|40)L3',number) else {})})
 if not index: raise SystemExit('No valid catalog records; existing site unchanged')
 set_labels=labels_for(index)
 write_assets(index,P)
